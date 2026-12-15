@@ -285,6 +285,7 @@ def index(items):
 <footer>Methode: PLAN.md · berekening: score.py · data: data/*.json</footer></div></body></html>"""
 
 def main():
+    os.makedirs(OUT, exist_ok=True)
     items = []
     for f in sorted(glob.glob(os.path.join(HERE, "data", "[a-z]*.json"))):
         d = json.load(open(f, encoding="utf-8"))
