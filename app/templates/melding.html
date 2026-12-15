@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Melding: {{ c.company }}{% endblock %}
+{% block content %}<div class="crumb"><a href="/bedrijf/{{ c.slug }}">{{ c.company }}</a> / melding</div><h1>{{ KINDS[kind] }}</h1><p class="sub">{{ c.company }}</p>
+{% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+<div class="card"><form method="post">
+<label for="kind">Soort</label><select id="kind" name="kind">{% for k, n in KINDS.items() %}<option value="{{ k }}" {{ 'selected' if k == kind }}>{{ n }}</option>{% endfor %}</select>
+<label for="name">Naam (en functie, bij een bedrijfsreactie)</label><input id="name" type="text" name="name" size="40" maxlength="120" value="{{ name or '' }}">
+<label for="contact">E-mail of telefoon (voor terugkoppeling, wordt niet gepubliceerd)</label><input id="contact" type="text" name="contact" size="40" maxlength="200" value="{{ contact or '' }}">
+<label for="body">Uw melding</label><textarea id="body" name="body" maxlength="3000" required>{{ body or '' }}</textarea>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="small">Geef bij een fout of correctie een bron of bewijs aan. We beoordelen binnen 5 werkdagen. Een reactie van het bedrijf wordt na controle bij het profiel gepubliceerd; de score verandert alleen bij aangetoonde feiten.</p>
+<button>Versturen</button></form></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Beheer: bedrijven{% endblock %}
+{% block content %}<h1>Bedrijven</h1>{% include "admin/_nav.html" %}
+<div class="card"><div class="tw"><table><thead><tr><th>Bedrijf</th><th>Sector</th><th class="n">Score</th><th>Gegevens van</th><th>Auto-data</th><th>Acties</th></tr></thead><tbody>
+{% for c in cs %}<tr><td><a href="/bedrijf/{{ c.slug }}">{{ c.company }}</a>{% if c.draft %} <span class="lv w">concept</span>{% endif %}</td><td>{{ c.sector }}</td>
+<td class="n">{{ c.score.final10|nl if c.score else 'n.v.t.' }}</td><td>{{ c.collected_on }}</td>
+<td class="small">{% if c.collect.running %}<b>draait...</b>{% elif c.collect.auto_date %}{{ c.collect.auto_date }}{% else %}geen{% endif %}</td>
+<td><form class="inline" method="post" action="/admin/bedrijven/{{ c.slug }}/verzamel"><button class="sec">Verzamel</button></form>
+<form class="inline" method="post" action="/admin/bedrijven/{{ c.slug }}/import" enctype="multipart/form-data"><input type="file" name="file" accept=".json" required aria-label="Onderzoek-JSON"><button class="sec">Importeer onderzoek</button></form></td></tr>{% endfor %}</tbody></table></div></div>
+<h2>Bedrijf toevoegen</h2><div class="card"><form method="post" action="/admin/bedrijven/nieuw"><div class="row2">
+<div><label for="n1">Naam</label><input id="n1" type="text" name="name" required maxlength="120"></div><div><label for="n2">Slug (a-z, 0-9, -)</label><input id="n2" type="text" name="slug" required pattern="[a-z0-9][a-z0-9-]+"></div>
+<div><label for="n3">Sector</label><select id="n3" name="sector_key">{% for k, n in SECTORS.items() %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></div>
+<div><label for="n4">Website</label><input id="n4" type="text" name="domain" maxlength="120"></div><div><label for="n5">Zoekterm app/nieuws</label><input id="n5" type="text" name="term" maxlength="80"></div></div>
+<p class="small">Het bedrijf komt als concept in de lijst, zonder score, tot er onderzoek is geimporteerd.</p><button>Toevoegen</button></form></div>{% endblock %}

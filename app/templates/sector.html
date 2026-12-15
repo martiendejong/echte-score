@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_m.html" import bar %}{% block title %}{{ sector_name(key) }}{% endblock %}
+{% block content %}<div class="crumb"><a href="/">Overzicht</a> / sector</div><h1>{{ sector_name(key) }}</h1><p class="sub">{{ items|length }} bedrijven, gemiddelde Echte Score {{ mean|nl }}.</p>
+<div class="card" style="padding:4px 18px">{% for c in items %}{% set s = c.score %}<div class="idx2"><span class="muted"><b>{{ loop.index }}</b></span><span></span>
+<span><a class="nm" href="/bedrijf/{{ c.slug }}">{{ c.company }}</a><br><span class="small">zekerheid {{ s.zekerheid }}</span></span>
+<span class="bars cmp"><span class="row" style="grid-template-columns:70px 1fr 38px"><span class="small">Echt</span>{{ bar(s.final10) }}<b>{{ s.final10|nl }}</b></span><span class="row" style="grid-template-columns:70px 1fr 38px"><span class="small">Online</span>{{ bar(s.naive10, true) }}<b>{{ s.naive10|nl }}</b></span></span>
+<span class="big">{{ s.final10|nl }}<br><span class="small">± {{ s.band10|nl }}</span></span></div>{% endfor %}</div>
+<p class="small">Alleen vergelijken binnen een sector zegt iets: telecom en energie scoren structureel lager dan bijvoorbeeld supermarkten.</p>{% endblock %}

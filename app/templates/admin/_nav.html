@@ -1,0 +1,2 @@
+<div class="toolbar"><a class="btn sec" href="/admin">Dashboard</a><a class="btn sec" href="/admin/bedrijven">Bedrijven</a><a class="btn sec" href="/admin/meldingen">Meldingen</a><a class="btn sec" href="/admin/audits">Audits</a><a class="btn sec" href="/admin/log">Logboek</a></div>
+{% if flash %}{% if flash[0] %}<div class="flash">{{ flash[0] }}</div>{% endif %}{% if flash[1] %}<div class="flash err">{{ flash[1] }}</div>{% endif %}{% endif %}

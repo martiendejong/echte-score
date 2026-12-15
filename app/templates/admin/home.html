@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Beheer{% endblock %}
+{% block content %}<h1>Beheer</h1>{% include "admin/_nav.html" %}
+<div class="grid2"><div class="card"><h3>Gegevens</h3><p>{{ total }} bedrijven, waarvan {{ drafts|length }} concept (nog niet onderzocht).</p>
+<form method="post" action="/admin/herbereken"><label><input type="checkbox" name="statisch" value="1"> ook de statische site (profielen/) opnieuw bouwen</label><button>Scores herberekenen</button></form></div>
+<div class="card"><h3>Meldingen</h3><p>{{ open_n }} open. <a href="/admin/meldingen">Bekijken</a></p><h3>Audits</h3><p>{{ cases }} dossiers. <a href="/admin/audits">Bekijken</a></p></div></div>
+<h2>Werkwijze</h2><div class="card"><ol class="plain"><li>Bedrijf toevoegen (concept) onder Bedrijven.</li><li>"Verzamel" haalt app-data en nieuws op (open bronnen, een bedrijf per keer).</li><li>Onderzoek volgens <code>RESEARCH_BRIEF.md</code> uitvoeren en het JSON-resultaat importeren; de scores worden direct herberekend.</li><li>Meldingen en reacties van bedrijven beoordelen; reacties publiceren bij het profiel.</li><li>Audits (Open Dossier) beheren onder Audits.</li></ol></div>{% endblock %}

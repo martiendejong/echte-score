@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="toolbar"><a class="btn {{ '' if doc == '' else 'sec' }}" href="/methode">Methode</a><a class="btn {{ '' if doc == 'vervolg' else 'sec' }}" href="/methode/vervolg">Beter uitzoeken</a><a class="btn {{ '' if doc == 'audit' else 'sec' }}" href="/methode/audit">Open Dossier</a></div>
+<div class="md">{{ content|safe }}</div>{% endblock %}

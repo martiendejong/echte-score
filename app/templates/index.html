@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_m.html" import bar %}
+{% block content %}
+<h1>Echte Score</h1><p class="sub">Een eerlijker oordeel dan het gemiddelde aantal sterren. {{ total }} bedrijven, peildatum 15 december 2026.</p>
+<div class="note" style="margin-top:14px"><b>Experiment.</b> Scores zijn indicaties op basis van openbare bronnen en methode v0.2. Lees per profiel de kanttekeningen en wat niet vastgesteld kon worden.</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{ q }}" placeholder="Zoek op naam of sector">
+<select name="sector" aria-label="Sector"><option value="">Alle sectoren</option>{% for k, n in sectors %}<option value="{{ k }}" {{ 'selected' if k == sector }}>{{ n }}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sorteren"><option value="echt" {{ 'selected' if sort=='echt' }}>Hoogste Echte Score</option><option value="verschil" {{ 'selected' if sort=='verschil' }}>Grootste verschil met online</option><option value="online" {{ 'selected' if sort=='online' }}>Hoogste online beeld</option><option value="zekerheid" {{ 'selected' if sort=='zekerheid' }}>Zekerheid</option><option value="naam" {{ 'selected' if sort=='naam' }}>Naam</option></select>
+<button>Filter</button>{% if q or sector %}<a class="btn sec" href="/">Wis</a>{% endif %}</form>
+<form method="get" action="/vergelijk"><div class="card" style="padding:4px 18px">
+{% for c in items %}{% set s = c.score %}
+<div class="idx2"><span class="muted"><b>{{ loop.index }}</b></span><input type="checkbox" name="s" value="{{ c.slug }}" aria-label="Vergelijk {{ c.company }}">
+<span><a class="nm" href="/bedrijf/{{ c.slug }}">{{ c.company }}</a><br><span class="small"><a href="/sector/{{ c.sector_key }}">{{ c.sector }}</a> · zekerheid {{ s.zekerheid }}</span></span>
+<span class="bars cmp"><span class="row" style="grid-template-columns:70px 1fr 38px"><span class="small">Echt</span>{{ bar(s.final10) }}<b>{{ s.final10|nl }}</b></span>
+<span class="row" style="grid-template-columns:70px 1fr 38px"><span class="small">Online</span>{{ bar(s.naive10, true) }}<b>{{ s.naive10|nl }}</b></span></span>
+<span class="big">{{ s.final10|nl }}<br><span class="small">± {{ s.band10|nl }}</span></span></div>
+{% else %}<p>Geen bedrijven gevonden.</p>{% endfor %}</div>
+{% if items %}<div class="toolbar"><button>Vergelijk geselecteerde bedrijven</button><span class="small muted">Kies 2 tot 4 bedrijven.</span></div>{% endif %}</form>
+{% endblock %}

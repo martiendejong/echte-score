@@ -1,0 +1,1 @@
+{% macro bar(v, alt=false) %}<div class="bar {{ 'alt' if alt }}" aria-hidden="true"><i style="width:{{ ((v or 0)*10)|round|int }}%"></i></div>{% endmacro %}

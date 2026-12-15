@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Audit: {{ case.company }}{% endblock %}
+{% block content %}<div class="crumb"><a href="/admin/audits">Audits</a> / dossier</div><h1>{{ case.company }}</h1>{% include "admin/_nav.html" %}
+<div class="card"><p class="verdict"><b>{{ res.status }}</b></p><p>{{ res.reason }}</p>{% if res.unassessed %}<p class="small"><b>Niet beoordeeld ({{ res.unassessed|length }}):</b> {{ res.unassessed|join(', ') }}. Publiceren is geblokkeerd tot elk criterium een beoordeling heeft.</p>{% endif %}
+<div class="toolbar">
+<form class="inline" method="post" action="/admin/audits/{{ case.slug }}/start"><button class="sec">Start melden in register</button></form>
+{% if has_data %}<form class="inline" method="post" action="/admin/audits/{{ case.slug }}/tests"><button class="sec">Gegevenstests draaien</button></form>{% endif %}
+<form class="inline" method="post" action="/admin/audits/{{ case.slug }}/publiceer"><button>Publiceren</button></form>
+<form class="inline" method="post" action="/admin/audits/{{ case.slug }}/intrekken"><input type="text" name="reason" placeholder="Reden niet afgerond" size="26"><button class="dng">Niet afgerond</button></form>
+{% if case.fictief %}<span class="lv n">fictief voorbeeld</span>{% endif %}<a class="btn sec" href="/register/{{ case.slug }}">Bekijk rapport</a></div></div>
+<form method="post" action="/admin/audits/{{ case.slug }}/opslaan">
+<h2>Gegevens van de audit</h2><div class="card"><div class="row2"><div><label>Auditor</label><input type="text" name="auditor" value="{{ case.auditor or '' }}"></div><div><label>Tweede beoordelaar</label><input type="text" name="second_reviewer" value="{{ case.second_reviewer or '' }}"></div>
+<div><label>Auditdatum (JJJJ-MM-DD)</label><input type="text" name="audit_date" value="{{ case.audit_date or '' }}" pattern="\d{4}-\d{2}-\d{2}"></div><div style="flex:1"><label>Omvang (komma's)</label><input type="text" name="scope" value="{{ case.scope|join(', ') }}" style="width:100%"></div></div></div>
+<h2>Criteria</h2><div class="card"><div class="tw"><table class="crit"><thead><tr><th>#</th><th>Criterium</th><th>Niveau</th><th>Bevinding</th></tr></thead><tbody>
+{% for x in crit %}{% set e = case.criteria.get(x.id, {}) %}<tr><td>{{ x.id }} {{ x.kind }}{{ ' *' if x.knockout }}</td><td>{{ x.title }}<br><span class="small muted">{{ x.test }}</span></td>
+<td><select name="lvl_{{ x.id }}" aria-label="Niveau {{ x.id }}"><option value="niet beoordeeld" {{ 'selected' if not e.get('level') }}>niet beoordeeld</option>{% for l in levels %}<option {{ 'selected' if e.get('level') == l }}>{{ l }}</option>{% endfor %}</select>
+{% if x.knockout %}<br><label style="font-weight:400"><input type="checkbox" name="adv_{{ x.id }}" {{ 'checked' if e.get('adverse') }}> overtreding gedocumenteerd</label>{% endif %}{% if e.get('auto') %}<br><span class="small muted">voorstel uit test</span>{% endif %}</td>
+<td><textarea name="fnd_{{ x.id }}" style="min-height:60px" aria-label="Bevinding {{ x.id }}">{{ e.get('finding', '') }}</textarea></td></tr>{% endfor %}</tbody></table></div>
+<p class="small">* knock-out. "overtreding gedocumenteerd" alleen invullen bij een aangetoonde overtreding, niet bij ontbrekend bewijs.</p></div>
+<h2>Verbeterpunten (max 5)</h2><div class="card">{% for i in range(1, 6) %}{% set im = case.improvements[i-1] if case.improvements|length >= i else {} %}<div class="row2"><div><label>Criterium</label><input type="text" name="imp_crit_{{ i }}" size="8" value="{{ im.get('criterion', '') }}"></div><div style="flex:1"><label>Actie</label><input type="text" name="imp_text_{{ i }}" value="{{ im.get('text', '') }}" style="width:100%"></div><div><label>Termijn</label><input type="text" name="imp_dl_{{ i }}" size="12" value="{{ im.get('deadline', '') }}"></div></div>{% endfor %}</div>
+<h2>Reactie van het bedrijf en notities</h2><div class="card"><label>Reactie van het bedrijf (wordt gepubliceerd)</label><textarea name="company_response">{{ case.company_response or '' }}</textarea><label>Notities auditor (vertrouwelijk)</label><textarea name="auditor_notes">{{ case.auditor_notes or '' }}</textarea></div>
+<div class="toolbar" style="margin-top:14px"><button>Opslaan</button></div></form>
+{% if case.tests %}<h2>Testresultaten</h2><div class="card"><ul class="plain">{% for k, t in case.tests.items() %}<li><b>{{ k }}</b>: {{ t.note }}</li>{% endfor %}</ul></div>{% endif %}{% endblock %}

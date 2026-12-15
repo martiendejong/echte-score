@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_m.html" import bar %}{% block title %}Vergelijk{% endblock %}
+{% block content %}<h1>Vergelijk bedrijven</h1>
+<form method="get" class="filters">{% for i in range(4) %}<select name="s" aria-label="Bedrijf {{ i+1 }}"><option value="">(kies)</option>{% for c in all %}<option value="{{ c.slug }}" {{ 'selected' if chosen|length > i and chosen[i].slug == c.slug }}>{{ c.company }}</option>{% endfor %}</select>{% endfor %}<button>Vergelijk</button></form>
+{% if chosen|length >= 2 %}<div class="card"><div class="tw"><table class="cmpt"><thead><tr><th></th>{% for c in chosen %}<th><a href="/bedrijf/{{ c.slug }}">{{ c.company }}</a></th>{% endfor %}</tr></thead><tbody>
+{% macro r(label, key, fmt=true) %}<tr><td><b>{{ label }}</b></td>{% for c in chosen %}<td>{% if key == 'final10' %}<b>{{ c.score.final10|nl }}</b> <span class="small">± {{ c.score.band10|nl }}</span>{% elif key == 'zekerheid' %}{{ c.score.zekerheid }}{% elif key == 'sector' %}{{ c.sector }}{% elif key == 'integrity' %}{{ (c.score.integrity*100)|round|int }}%{% elif key == 'coverage' %}{{ (c.score.coverage*100)|round|int }}%{% else %}{{ c.score[key]|nl }}{% endif %}</td>{% endfor %}</tr>{% endmacro %}
+{{ r('Echte Score', 'final10') }}{{ r('Online sterren (op 10)', 'naive10') }}{{ r('Sector', 'sector') }}{{ r('Zekerheid', 'zekerheid') }}
+{{ r('Reviews, gecorrigeerd', 'A') }}{{ r('Panelonderzoeken', 'P') }}{{ r('Onafhankelijk bewijs', 'B') }}{{ r('Gemeenschap', 'C') }}{{ r('Betrouwbaarheid reviews', 'integrity') }}{{ r('Dekking van bronnen', 'coverage') }}
+<tr><td><b>Zwaarste gebeurtenis</b></td>{% for c in chosen %}{% set ev = c.score.events|sort(attribute='contribution') %}<td class="small">{% if ev %}{{ ev[0].summary[:140] }}{% if ev[0].summary|length > 140 %}...{% endif %}<br><span class="muted">{{ ev[0].date }}, ernst {{ ev[0].severity }}</span>{% else %}geen{% endif %}</td>{% endfor %}</tr>
+</tbody></table></div></div>
+<p class="small">Vergelijk bij voorkeur binnen dezelfde sector. De band naast de score is de onzekerheid (80%-interval).</p>
+{% else %}<p class="muted">Kies minimaal twee bedrijven.</p>{% endif %}{% endblock %}

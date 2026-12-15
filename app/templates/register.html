@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Open Dossier: register{% endblock %}
+{% block content %}<h1>Open Dossier: register</h1><p class="sub">Alle gestarte audits, ook de afgebroken of niet geslaagde. Een gestart traject kan niet geruisloos verdwijnen.</p>
+<div class="note" style="margin-top:14px"><b>Concept.</b> Criteria v0.1 worden nog extern getoetst. Rapporten met "fictief" zijn voorbeelden. <a href="/methode/audit">Lees hoe het werkt</a>.</div>
+<h2>Gestarte en afgeronde audits</h2><div class="card"><div class="tw"><table><thead><tr><th>Bedrijf</th><th>Status</th><th>Gestart</th><th>Afgerond</th><th>Geldig tot</th><th>Omvang</th><th>Rapport</th></tr></thead><tbody>
+{% for i in items %}<tr><td>{{ i.company }}{% if i.fictief and 'fictief' not in i.company %} (fictief){% endif %}</td>
+<td><span class="lv {{ 'g' if i.status == 'Open Dossier' else 'w' if i.status in ('Open Dossier met verbeterpunten', 'Audit gestart') else 'b' }}">{{ i.status }}</span></td>
+<td>{{ i.started or 'n.v.t.' }}</td><td>{{ i.completed or 'n.v.t.' }}</td><td>{{ i.valid_until or 'n.v.t.' }}</td><td>{{ i.scope }}</td>
+<td>{% if i.report %}<a href="/register/{{ i.slug }}">rapport</a>{% else %}nog niet gepubliceerd{% endif %}</td></tr>{% else %}<tr><td colspan="7">Nog geen audits.</td></tr>{% endfor %}</tbody></table></div></div>
+<p class="small">Statusfeed: <a href="/api/register">/api/register</a></p>{% endblock %}

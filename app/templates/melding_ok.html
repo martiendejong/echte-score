@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Bedankt</h1><div class="flash">Uw melding is ontvangen{% if mid %} (kenmerk {{ mid }}){% endif %}. We beoordelen die binnen 5 werkdagen.</div><p><a href="/bedrijf/{{ c.slug }}">Terug naar {{ c.company }}</a></p>{% endblock %}

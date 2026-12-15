@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ c.company }}: Echte Score {{ s.final10|nl }}{% endblock %}
+{% block content %}
+{{ body|safe }}
+{% if replies %}<h2>Reactie van het bedrijf</h2><div class="card">{% for r in replies %}<p>"{{ r.body }}"</p><p class="small">Ontvangen {{ r.created }}{% if r.name %} van {{ r.name }}{% endif %}. Gepubliceerd na controle; een reactie wijzigt de score niet.</p>{% endfor %}</div>{% endif %}
+<h2>Acties</h2><div class="card"><div class="toolbar">
+<a class="btn" href="/bedrijf/{{ c.slug }}/melding?kind=fout">Fout of aanvulling melden</a>
+<a class="btn sec" href="/bedrijf/{{ c.slug }}/melding?kind=weerwoord">Reageren als bedrijf</a>
+<a class="btn sec" href="/bedrijf/{{ c.slug }}/melding?kind=bezwaar">Bezwaar maken</a>
+<a class="btn sec" href="/vergelijk?s={{ c.slug }}">Vergelijken</a>
+<a class="btn sec" href="/api/bedrijven/{{ c.slug }}">Gegevens (JSON)</a></div>
+{% if peers %}<p class="small">Vergelijk met sectorgenoten: {% for p in peers %}<a href="/vergelijk?s={{ c.slug }}&s={{ p.slug }}">{{ p.company }}</a>{{ ', ' if not loop.last }}{% endfor %}.</p>{% endif %}</div>
+{% endblock %}

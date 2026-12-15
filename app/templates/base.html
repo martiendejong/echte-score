@@ -1,0 +1,9 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Echte Score{% endblock %}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/static/style.css"></head><body>
+<div class="top"><div class="in"><a class="brand" href="/">Echte Score</a>
+<a href="/" class="{{ 'on' if path == '/' }}">Overzicht</a><a href="/vergelijk" class="{{ 'on' if path.startswith('/vergelijk') }}">Vergelijk</a>
+<a href="/register" class="{{ 'on' if path.startswith('/register') }}">Open Dossier</a><a href="/methode" class="{{ 'on' if path.startswith('/methode') }}">Methode</a>
+{% if is_local %}<a href="/admin" class="{{ 'on' if path.startswith('/admin') }}">Beheer</a>{% endif %}
+<form action="/" method="get" role="search"><input type="search" name="q" placeholder="Zoek een bedrijf" aria-label="Zoek een bedrijf" size="16"><button>Zoek</button></form></div></div>
+<div class="wrap">{% block content %}{% endblock %}
+<footer>Echte Score · lokale applicatie · methode v0.2 · scores zijn indicaties op basis van openbare bronnen, geen oordeel over bedrijven</footer></div></body></html>

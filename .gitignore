@@ -1,0 +1,17 @@
+# Gegenereerd of lokaal (bevat echt onderzoek of testdata): niet in git
+data/
+data_v1/
+profielen/
+profielen_v1/
+register/
+history/
+audit/cases/
+config/companies.local.json
+observaties.json
+overrides.json
+voorbeeld/
+app/static/style.css
+__pycache__/
+*.pyc
+*.db
+*.log

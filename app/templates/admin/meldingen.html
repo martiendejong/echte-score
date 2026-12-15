@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Beheer: meldingen{% endblock %}
+{% block content %}<h1>Meldingen</h1>{% include "admin/_nav.html" %}
+<div class="chips"><a href="/admin/meldingen" class="{{ 'on' if not status }}">Alle</a>{% for s in STATUSES %}<a href="/admin/meldingen?status={{ s }}" class="{{ 'on' if status == s }}">{{ s }}</a>{% endfor %}</div>
+{% for m in items %}<div class="card" style="margin:12px 0"><p><b>#{{ m.id }}</b> · {{ KINDS[m.kind] }} · <a href="/bedrijf/{{ m.slug }}">{{ names.get(m.slug, m.slug) }}</a> · {{ m.created }} · <span class="lv {{ 'b' if m.status == 'open' else 'w' if m.status == 'in behandeling' else 'g' }}">{{ m.status }}</span></p>
+<p class="small">Van: {{ m.name or 'anoniem' }} {% if m.contact %}({{ m.contact }}){% endif %}</p><p>{{ m.body }}</p>
+<form method="post" action="/admin/meldingen/{{ m.id }}"><div class="row2"><div><label>Status</label><select name="status">{% for s in STATUSES %}<option {{ 'selected' if s == m.status }}>{{ s }}</option>{% endfor %}</select></div>
+<div style="flex:1"><label>Notitie (intern)</label><input type="text" name="note" value="{{ m.note }}" style="width:100%"></div>
+{% if m.kind == 'weerwoord' %}<div><label><input type="checkbox" name="published" value="1" {{ 'checked' if m.published }}> publiceren bij profiel</label></div>{% endif %}<div><button>Opslaan</button></div></div></form></div>
+{% else %}<p class="muted">Geen meldingen.</p>{% endfor %}{% endblock %}

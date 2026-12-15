@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Beheer: audits{% endblock %}
+{% block content %}<h1>Audits (Open Dossier)</h1>{% include "admin/_nav.html" %}
+<div class="card"><div class="tw"><table><thead><tr><th>Bedrijf</th><th>Status volgens criteria</th><th>Niet beoordeeld</th><th>Datum</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/admin/audits/{{ r.slug }}">{{ r.company }}</a></td><td>{{ r.status }}</td><td>{{ r.unassessed }}</td><td>{{ r.date or 'n.v.t.' }}</td></tr>{% else %}<tr><td colspan="4">Nog geen dossiers.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="grid2"><div class="card"><h3>Nieuw dossier</h3><form method="post" action="/admin/audits/nieuw"><label for="a1">Bedrijf</label><input id="a1" type="text" name="company" required><label for="a2">Slug</label><input id="a2" type="text" name="slug" required pattern="[a-z0-9][a-z0-9-]+">
+<label for="a3">Sectormodule</label><select id="a3" name="module">{% for m in modules %}<option>{{ m }}</option>{% endfor %}</select><p></p><button>Aanmaken</button></form></div>
+<div class="card"><h3>Demo</h3><p class="small">Genereert de fictieve demo-audits opnieuw en publiceert ze in het register.</p><form method="post" action="/admin/audits/demo"><button class="sec">Demo-audits opnieuw genereren</button></form></div></div>{% endblock %}
